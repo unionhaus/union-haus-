@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { background: #ffffff; color: #1a1714; }
+
+/* ── Damask crosshatch background ── */
+.damask-bg { position: relative; }
+.damask-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(60deg,  rgba(26,23,20,0.06) 0px, rgba(26,23,20,0.06) 1px, transparent 1px, transparent 26px),
+    repeating-linear-gradient(-60deg, rgba(26,23,20,0.05) 0px, rgba(26,23,20,0.05) 1px, transparent 1px, transparent 26px);
+  background-size: 52px 90px;
+  pointer-events: none;
+}
+.damask-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(245,244,242,0.4) 0%, rgba(245,244,242,0.75) 60%, rgba(245,244,242,0.92) 100%);
+  pointer-events: none;
+}
+.damask-bg > * { position: relative; z-index: 2; }
+
+/* ── Hero ── */
+.hero-photo { position: relative; min-height: 100vh; background: #0a0908; overflow: hidden; }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.55) 100%);
+}
+.stat-bar { border-top: 1px solid rgba(255,255,255,0.12); }
